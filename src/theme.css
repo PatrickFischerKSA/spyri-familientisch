@@ -1,0 +1,238 @@
+:root {
+  --radius: 0.1875rem;
+  --background: oklch(96.6% 0.013 85);
+  --foreground: oklch(23.5% 0.018 60);
+  --card: oklch(98.5% 0.008 85);
+  --card-foreground: oklch(23.5% 0.018 60);
+  --popover: oklch(98.5% 0.008 85);
+  --popover-foreground: oklch(23.5% 0.018 60);
+  --primary: oklch(47% 0.165 25);
+  --primary-foreground: oklch(98% 0.01 85);
+  --secondary: oklch(93% 0.014 80);
+  --secondary-foreground: oklch(28% 0.02 60);
+  --muted: oklch(92.5% 0.012 80);
+  --muted-foreground: oklch(49% 0.02 60);
+  --accent: oklch(42% 0.09 250);
+  --accent-foreground: oklch(98% 0.01 85);
+  --destructive: oklch(53% 0.19 25);
+  --destructive-foreground: oklch(98% 0 0);
+  --border: oklch(80% 0.014 70);
+  --input: oklch(80% 0.014 70);
+  --ring: oklch(47% 0.165 25);
+  --wood: oklch(56% 0.085 55);
+  --wood-dark: oklch(40% 0.07 50);
+  --cloth: oklch(93% 0.03 85);
+  --plate: oklch(98.5% 0.005 85);
+  --seat: oklch(88% 0.05 70);
+  --silver: oklch(76% 0.015 85);
+  --silver-dark: oklch(56% 0.02 85);
+  --drink-water: oklch(93% 0.03 220);
+  --drink-wine: oklch(42% 0.16 20);
+  --drink-juice: oklch(76% 0.15 70);
+  --drink-tea: oklch(60% 0.11 60);
+  --teach: oklch(47% 0.165 25);
+  --teach-soft: oklch(95% 0.03 40);
+  --learn: oklch(42% 0.09 250);
+  --learn-soft: oklch(95% 0.025 240);
+  --sage: oklch(43% 0.065 145);
+  --sage-soft: oklch(92% 0.065 145);
+  --honey: oklch(48% 0.09 75);
+  --honey-soft: oklch(94% 0.085 85);
+  --shadow-paper: 0 14px 32px -16px oklch(35% 0.055 65/0.4);
+  --page-wash:
+    radial-gradient(ellipse at 12% 3%, var(--honey-soft), transparent 45%),
+    radial-gradient(ellipse at 90% 18%, var(--teach-soft), transparent 40%);
+  --food-bowl: oklch(92% 0.025 80);
+  --food-broth: oklch(63% 0.11 60);
+  --food-meat: oklch(53% 0.1 50);
+  --food-bone: oklch(95% 0.025 85);
+  --food-leaf: oklch(56% 0.12 145);
+  --food-leaf-dark: oklch(44% 0.1 145);
+  --food-tomato: oklch(54% 0.18 25);
+  --food-pasta: oklch(83% 0.11 85);
+  --food-sauce: oklch(50% 0.17 25);
+  --wax: oklch(95% 0.03 85);
+  --flame: oklch(76% 0.15 70);
+  --gradient-wood: linear-gradient(
+    178deg,
+    oklch(61% 0.085 58),
+    oklch(50% 0.08 51)
+  );
+  --shadow-table:
+    0 26px 40px -26px oklch(30% 0.06 45/0.5),
+    inset 0 0 0 1px oklch(35% 0.06 48/0.7);
+  --shadow-seat: 0 10px 18px -12px oklch(30% 0.06 45/0.45);
+  --chart-1: oklch(64.6% 0.222 41.116);
+  --chart-2: oklch(60% 0.118 184.704);
+  --chart-3: oklch(39.8% 0.07 227.392);
+  --chart-4: oklch(82.8% 0.189 84.429);
+  --chart-5: oklch(76.9% 0.188 70.08);
+}
+@keyframes candle-flicker {
+  0%,
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08, 0.94) rotate(2deg);
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+.chapter {
+  scroll-margin-top: 6rem;
+}
+.opening {
+  animation: 0.75s ease-out both page-arrival;
+}
+.picture-paper {
+  background: var(--card);
+  box-shadow: var(--shadow-paper);
+  padding: 9px;
+  transition:
+    transform 0.45s,
+    box-shadow 0.45s;
+}
+.picture-paper:before {
+  content: "";
+  background: var(--honey-soft);
+  width: 28%;
+  height: 24px;
+  position: absolute;
+  top: -10px;
+  left: 37%;
+}
+@supports (color: color-mix(in lab, red, red)) {
+  .picture-paper:before {
+    background: color-mix(in oklch, var(--honey-soft) 80%, transparent);
+  }
+}
+.picture-paper:before {
+  transform: rotate(-5deg);
+}
+.chapter-nav {
+  border-radius: 6px;
+}
+.chapter-nav a {
+  font-family: var(--font-mono);
+  color: var(--sage);
+  flex: 1 0 auto;
+  padding: 10px 14px;
+  font-size: 11px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.chapter-nav a:hover,
+.chapter-nav a:focus-visible {
+  background: var(--sage-soft);
+}
+.explore-link {
+  border-radius: 3px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.explore-link span {
+  transition: transform 0.25s;
+}
+.explore-link:hover span {
+  transform: translate(3px, -3px);
+}
+.table-chapter {
+  border-radius: 45% 45% 8px 8px/3% 3% 8px 8px;
+}
+.family-story {
+  box-shadow: var(--shadow-paper);
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+.family-story > img {
+  transition: transform 0.7s;
+}
+.book-row {
+  transition:
+    background 0.25s,
+    padding 0.25s;
+}
+.book-row:has(button[aria-expanded="true"]) {
+  background: var(--honey-soft);
+  padding-inline: 12px;
+}
+.experience button,
+.experience summary {
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.experience summary {
+  border-radius: 3px;
+}
+.experience summary:hover {
+  background: var(--card);
+}
+@supports (color: color-mix(in lab, red, red)) {
+  .experience summary:hover {
+    background: color-mix(in oklch, var(--card) 60%, transparent);
+  }
+}
+.experience details[open] > :not(summary) {
+  animation: 0.35s both page-arrival;
+}
+.answer-arrival {
+  animation: 0.45s both page-arrival;
+}
+.experience a:focus-visible,
+.experience summary:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .picture-paper:hover {
+    transform: rotate(0) translateY(-5px);
+  }
+  .family-story:hover {
+    transform: translateY(-6px);
+  }
+  .family-story:hover > img {
+    transform: scale(1.035);
+  }
+  .book-row:hover {
+    background: var(--honey-soft);
+  }
+  .explore-link:hover {
+    box-shadow: var(--shadow-paper);
+    transform: translateY(-2px);
+  }
+}
+@keyframes page-arrival {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes chapter-arrival {
+  0% {
+    opacity: 0.35;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  .chapter {
+    animation: linear both chapter-arrival;
+    animation-timeline: view();
+    animation-range: entry entry 25%;
+  }
+}

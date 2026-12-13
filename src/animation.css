@@ -1,0 +1,93 @@
+.scroll-family {
+  z-index: 40;
+  width: 46px;
+  color: var(--sage);
+  pointer-events: none;
+  will-change: transform;
+  position: fixed;
+  top: 0;
+  right: 8px;
+}
+.scroll-family svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.family-head {
+  fill: var(--card);
+}
+.family-outfit {
+  fill: var(--sage-soft);
+}
+.walking-vater {
+  color: var(--learn);
+}
+.walking-vater .family-outfit {
+  fill: var(--learn-soft);
+}
+.walking-mutter {
+  color: var(--primary);
+}
+.walking-mutter .family-outfit {
+  fill: var(--teach-soft);
+}
+.walking-kind {
+  color: var(--honey);
+}
+.walking-kind .family-outfit {
+  fill: var(--honey-soft);
+}
+.family-foot,
+.family-arm {
+  animation: 0.4s ease-in-out infinite alternate paused family-stride;
+}
+.family-foot-right {
+  animation-delay: -400ms;
+}
+.walking-vater .family-foot,
+.walking-vater .family-arm {
+  animation-duration: 0.44s;
+}
+.walking-kind .family-foot,
+.walking-kind .family-arm {
+  animation-duration: 0.32s;
+}
+.scroll-family[data-walking="true"] .family-foot,
+.scroll-family[data-walking="true"] .family-arm {
+  animation-play-state: running;
+}
+.family-direction {
+  opacity: 0.6;
+}
+@keyframes family-stride {
+  0% {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+@media (width<=1150px) {
+  .has-scroll-family {
+    padding-right: 62px;
+  }
+}
+@media (width<=639px) {
+  .scroll-family {
+    width: 29px;
+    right: 3px;
+  }
+  .has-scroll-family {
+    padding-right: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .experience *,
+  .animate-flicker {
+    transition: none !important;
+    animation: none !important;
+  }
+}
